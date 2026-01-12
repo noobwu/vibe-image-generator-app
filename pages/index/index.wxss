@@ -1,0 +1,102 @@
+/* pages/index/index.wxss */
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding: 40rpx 0;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #323233;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #969799;
+  display: block;
+}
+
+.input-section {
+  margin-bottom: 32rpx;
+}
+
+.custom-field {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.prompt-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #323233;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+}
+
+.button-section {
+  margin-bottom: 40rpx;
+  padding: 0 20rpx;
+}
+
+.generate-button {
+  height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.result-section {
+  margin-top: 40rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #969799;
+  margin-top: 24rpx;
+}
+
+.image-container {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  padding: 20rpx;
+}
+
+.generated-image {
+  width: 100%;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.action-buttons {
+  margin-top: 32rpx;
+  padding: 0 20rpx;
+}
+
+.action-buttons .download-button {
+  margin-bottom: 20rpx;
+  height: 88rpx;
+  font-size: 30rpx;
+}
+
+.action-buttons .retry-button {
+  height: 88rpx;
+  font-size: 30rpx;
+}

@@ -1,0 +1,89 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">图像生成器</text>
+    <text class="subtitle">输入文字,一键生成精美图像</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <van-field
+      value="{{ userInput }}"
+      type="textarea"
+      placeholder="请输入您想要生成的图像描述..."
+      autosize="{{autosize}}"
+      show-word-limit
+      maxlength="500"
+      bind:change="onInputChange"
+      custom-class="custom-field"
+    />
+  </view>
+
+  <!-- 生成的提示词 -->
+  <view class="prompt-section" wx:if="{{generatedPrompt}}">
+    <view class="section-title">生成的提示词:</view>
+    <van-cell-group inset>
+      <van-cell title="{{generatedPrompt}}" label="优化后的图像描述" />
+    </van-cell-group>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="button-section">
+    <van-button
+      type="primary"
+      block
+      round
+      loading="{{generating}}"
+      disabled="{{!userInput || generating}}"
+      bind:click="onGenerate"
+      custom-class="generate-button"
+    >
+      {{generating ? '生成中...' : '生成图像'}}
+    </van-button>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{imageUrl || loading}}">
+    <view class="section-title">生成结果:</view>
+    
+    <!-- 加载状态 -->
+    <view class="loading-container" wx:if="{{loading}}">
+      <van-loading type="spinner" size="40px" />
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+
+    <!-- 图像展示 -->
+    <view class="image-container" wx:else>
+      <image
+        class="generated-image"
+        src="{{imageUrl}}"
+        mode="widthFix"
+        bindtap="onPreviewImage"
+      />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons" wx:if="{{imageUrl}}">
+      <van-button
+        type="success"
+        block
+        round
+        loading="{{downloading}}"
+        bind:click="onDownload"
+        custom-class="download-button"
+      >
+        {{downloading ? '下载中...' : '下载图片'}}
+      </van-button>
+      <van-button
+        type="default"
+        block
+        round
+        bind:click="onRetry"
+        custom-class="retry-button"
+      >
+        重新生成
+      </van-button>
+    </view>
+  </view>
+</view>

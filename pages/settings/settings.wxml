@@ -1,0 +1,111 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="section-title">LLM API 设置</view>
+    <van-cell-group>
+      <van-field
+        value="{{ llm.apiUrl }}"
+        label="API地址"
+        placeholder="https://api.siliconflow.cn/v1/chat/completions"
+        bind:change="onLlmUrlChange"
+      />
+      <van-field
+        value="{{ llm.apiKey }}"
+        label="API密钥"
+        placeholder="请输入您的API密钥"
+        password="{{ !showLlmKey }}"
+        bind:change="onLlmKeyChange"
+      >
+        <van-icon slot="button" name="{{ showLlmKey ? 'eye-o' : 'closed-eye' }}" bindtap="toggleLlmKey" />
+      </van-field>
+      <van-field
+        value="{{ llm.model }}"
+        label="模型"
+        placeholder="Qwen/Qwen3-8B"
+        bind:change="onLlmModelChange"
+      />
+    </van-cell-group>
+
+    <view class="field-label">系统提示词</view>
+    <van-field
+      value="{{ llm.systemPrompt }}"
+      type="textarea"
+      placeholder="你是专业的封面设计师..."
+      autosize="{{autosize}}"
+      show-word-limit
+      maxlength="1000"
+      bind:change="onSystemPromptChange"
+      custom-class="prompt-field"
+    />
+  </view>
+
+  <view class="section">
+    <view class="section-title">图像生成 API 设置</view>
+    <van-cell-group>
+      <van-field
+        value="{{ image.apiUrl }}"
+        label="API地址"
+        placeholder="https://api.siliconflow.cn/v1/images/generations"
+        bind:change="onImageUrlChange"
+      />
+      <van-field
+        value="{{ image.apiKey }}"
+        label="API密钥"
+        placeholder="请输入您的API密钥"
+        password="{{ !showImageKey }}"
+        bind:change="onImageKeyChange"
+      >
+        <van-icon slot="button" name="{{ showImageKey ? 'eye-o' : 'closed-eye' }}" bindtap="toggleImageKey" />
+      </van-field>
+      <van-field
+        value="{{ image.model }}"
+        label="模型"
+        placeholder="Kwai-Kolors/Kolors"
+        bind:change="onImageModelChange"
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="section">
+    <view class="section-title">测试连接</view>
+    <view class="test-buttons">
+      <van-button
+        type="primary"
+        size="small"
+        loading="{{testingLlm}}"
+        bind:click="testLlmConnection"
+      >
+        测试LLM API
+      </van-button>
+      <van-button
+        type="primary"
+        size="small"
+        loading="{{testingImage}}"
+        bind:click="testImageConnection"
+      >
+        测试图像API
+      </van-button>
+    </view>
+  </view>
+
+  <view class="footer">
+    <van-button
+      type="primary"
+      block
+      round
+      bind:click="onSave"
+      custom-class="save-button"
+    >
+      保存配置
+    </van-button>
+    <van-button
+      type="default"
+      block
+      round
+      bind:click="onReset"
+      custom-class="reset-button"
+    >
+      重置为默认值
+    </van-button>
+  </view>
+</view>

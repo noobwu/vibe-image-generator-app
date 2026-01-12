@@ -1,0 +1,26 @@
+{
+  "name": "vibe-image-generator-app",
+  "version": "1.0.0",
+  "description": "微信小程序社交媒体图像生成器",
+  "main": "app.js",
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "npm run build:weapp -- --watch"
+  },
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "image",
+    "generator"
+  ],
+  "author": "",
+  "license": "MIT"
+}
