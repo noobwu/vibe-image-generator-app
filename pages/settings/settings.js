@@ -35,7 +35,8 @@ Page({
     showLlmKey: false,
     showImageKey: false,
     testingLlm: false,
-    testingImage: false
+    testingImage: false,
+    active: 1
   },
 
   onLoad() {
@@ -279,6 +280,18 @@ Page({
           });
         }
       }
+    });
+  },
+
+  /**
+   * TabBar切换
+   */
+  onChange(event) {
+    this.setData({
+      active: event.detail
+    });
+    wx.redirectTo({
+      url: event.detail === 0 ? '/pages/index/index' : '/pages/settings/settings'
     });
   }
 });

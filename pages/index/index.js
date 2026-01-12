@@ -14,7 +14,8 @@ Page({
     loadingText: '正在生成提示词...',
     generatedPrompt: '',
     imageUrl: '',
-    downloading: false
+    downloading: false,
+    active: 0
   },
 
   /**
@@ -49,7 +50,7 @@ Page({
         content: '请先在设置页面配置API密钥',
         showCancel: false,
         success: () => {
-          wx.switchTab({
+          wx.redirectTo({
             url: '/pages/settings/settings'
           });
         }
@@ -167,6 +168,18 @@ Page({
     this.setData({
       imageUrl: '',
       generatedPrompt: ''
+    });
+  },
+
+  /**
+   * TabBar切换
+   */
+  onChange(event) {
+    this.setData({
+      active: event.detail
+    });
+    wx.redirectTo({
+      url: event.detail === 0 ? '/pages/index/index' : '/pages/settings/settings'
     });
   }
 });

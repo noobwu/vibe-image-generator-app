@@ -11,26 +11,6 @@
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f7f8fa"
   },
-  "tabBar": {
-    "color": "#7d7e80",
-    "selectedColor": "#1989fa",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
-    "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "生成"
-      },
-      {
-        "pagePath": "pages/settings/settings",
-        "text": "设置"
-      }
-    ]
-  },
-  "usingComponents": {
-    "van-tabbar": "@vant/weapp/tabbar/index",
-    "van-tabbar-item": "@vant/weapp/tabbar-item/index"
-  },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }

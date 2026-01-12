@@ -54,3 +54,16 @@
   height: 88rpx;
   font-size: 30rpx;
 }
+
+.tabbar-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  padding-bottom: 120rpx;
+}
